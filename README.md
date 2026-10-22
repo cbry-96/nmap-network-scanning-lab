@@ -1,90 +1,123 @@
-<!-- hide -->
-# Scan ports with nmap
+# Escaneo de red y análisis de vulnerabilidades con Nmap
 
-> By [@rosinni](https://github.com/rosinni) at [4Geeks Academy](https://4geeksacademy.co/)
+![Categoría](https://img.shields.io/badge/Categor%C3%ADa-Network%20Scanning-blue)
+![Herramienta](https://img.shields.io/badge/Herramienta-Nmap-green)
+![Plataforma](https://img.shields.io/badge/Plataforma-Kali%20Linux%20%2B%20Debian-orange)
+![Bootcamp](https://img.shields.io/badge/4Geeks-Cybersecurity%20Bootcamp-blue)
+![Estado](https://img.shields.io/badge/Estado-Completado-brightgreen)
 
-[![build by developers](https://img.shields.io/badge/build_by-Developers-blue)](https://4geeks.com)
-[![build by developers](https://img.shields.io/twitter/follow/4geeksacademy?style=social&logo=twitter)](https://twitter.com/4geeksacademy)
+Práctica de **reconocimiento de red** y **análisis de vulnerabilidades** utilizando **Nmap** contra una máquina Debian objetivo, con identificación de servicios activos, versiones y vulnerabilidades conocidas.
 
-*Estas instrucciones están [disponibles en Español](https://github.com/breatheco-de/scan-with-nmap-practice/blob/main/README.es.md)*
+---
 
-### Before you start...
+## Aviso ético
 
-> We need you! These exercises are built and maintained in collaboration with contributors such as yourself. If you find any bugs or misspellings please contribute and/or report them.
+> Este ejercicio se realizó en un entorno virtualizado aislado con máquinas de mi propiedad. No se escaneó ningún sistema de terceros ni red externa. Las técnicas documentadas tienen fines **exclusivamente educativos, defensivos y de portafolio profesional**.
 
-<!-- endhide -->
+---
 
-## 🌱 How to start a project?
+## Resumen
 
-In this practice, we will learn how to use Nmap, a widely recognized open-source tool for network analysis and security. With Nmap, we will perform scans on a target machine (in this case, a Debian machine) from a Kali Linux machine.
+| Indicador | Valor |
+|-----------|-------|
+| Objetivo | Descubrir hosts activos, puertos abiertos, servicios y vulnerabilidades conocidas |
+| Scanner | Kali Linux VM |
+| Target | Debian VM |
+| Herramienta principal | Nmap (con scripts NSE de detección de vulnerabilidades) |
+| Entregable | `vulnerability-report.pdf` |
+| Contexto | Práctica del Bootcamp de Ciberseguridad de 4Geeks Academy |
 
-We will identify active hosts, open ports on the network, and which services are operating on those ports. This will allow us to search for possible vulnerabilities in the detected services and understand the security weaknesses that may exist in the network.
+---
 
-### Requirements
-* Virtual machine with Kali Linux (Scannig machine)
-* Virtual machine with Debian (Target machine)
+## Entorno del laboratorio
 
-## 📝 Instructions
-
-* Open this URL and fork the repository https://github.com/breatheco-de/scan-with-nmap-practic
-
- ![fork button](https://github.com/4GeeksAcademy/4GeeksAcademy/blob/master/site/src/static/fork_button.png?raw=true)
-
-A new repository will be created in your account.
-
-* Clone the newly created repository into your localhost computer.
-* Once you have cloned successfully, follow the steps below carefully, one by one.
-
-### Step 1: Scanning with Nmap
-
-On the Kali machine, we will perform a scan with Nmap to discover active hosts and open ports on a network or a specific device.
-
-- [ ] Install Nmap (if not installed):
-```bash
-sudo apt-get install nmap
+```
+┌──────────────────┐         ┌──────────────────┐
+│   Kali Linux     │         │   Debian          │
+│   (Scanner)      │◄───────►│   (Target)        │
+│                  │  Red    │                    │
+│   Nmap           │ interna │   Servicios        │
+│   NSE scripts    │         │   activos          │
+└──────────────────┘         └──────────────────┘
+         VirtualBox — Red interna
 ```
 
-- [ ] Basic scan of a target (Replace <debian_IP> with the Debian machine's IP):
-```bash
-nmap <IP_debian>
-```
+---
 
-### Step 2: Enumerate Ports and Verify Services
-After performing the scan, Nmap will provide a list of open ports and the services operating on those ports.
+## Metodología
 
-- [ ] Scan ports and services:
+1. **Descubrimiento de host** — verificación de que la máquina objetivo está activa y accesible en la red.
+2. **Escaneo de puertos** — identificación de puertos abiertos con escaneo básico de Nmap.
+3. **Detección de servicios y versiones** — enumeración de servicios y sus versiones con `-sV`.
+4. **Análisis de vulnerabilidades** — ejecución de scripts NSE (`--script=vuln`) para detectar vulnerabilidades conocidas.
+5. **Investigación en bases de datos públicas** — búsqueda de CVEs asociados en NVD, CVE Details, Exploit Database y Vulners.
+6. **Documentación** — elaboración del informe de vulnerabilidades.
+
+---
+
+## Comandos principales
+
 ```bash
+# Escaneo básico de puertos
+nmap <debian_IP>
+
+# Detección de servicios y versiones
 nmap -sV <debian_IP>
-```
-> This option (-sV) allows detection of the version of the service operating on each port.
 
-- [ ] Detailed scan and vulnerability search:
-```bash
+# Escaneo de vulnerabilidades con scripts NSE
 nmap -sV --script=vuln <debian_IP>
 ```
-> The option (--script=vuln) runs Nmap's built-in vulnerability detection scripts.
 
-### Step 3: Document Vulnerabilities Associated with Services
+---
 
-- [ ] Note the Services and Their Versions
-From the scan results, take note of the services and their versions. For example:
-    * Apache 2.4.7
-    * OpenSSL 1.0.1f
-    * OpenSSH 6.6.1p1
+## Bases de datos de vulnerabilidades consultadas
 
-- [ ] Search for Vulnerabilities in Public Databases
-Use public vulnerability databases to find information about the detected services. The most common sources are:
-    * NVD (National Vulnerability Database): https://nvd.nist.gov/
-    * CVE Details: https://www.cvedetails.com/
-    * Exploit Database: https://www.exploit-db.com/
-    * Vulners: https://vulners.com/
+| Base de datos | URL |
+|---------------|-----|
+| NVD (National Vulnerability Database) | https://nvd.nist.gov/ |
+| CVE Details | https://www.cvedetails.com/ |
+| Exploit Database | https://www.exploit-db.com/ |
+| Vulners | https://vulners.com/ |
 
-> 💡Example: For the Apache 2.4.7 service, go to the NVD page: https://nvd.nist.gov/ and enter "Apache 2.4.7" in the search bar.
+---
 
-- [ ] Document the vulnerabilities in a structured manner. Here is an example of how to document a vulnerability:
+## Estructura del repositorio
 
-![vulnerability report](https://github.com/breatheco-de/scan-with-nmap-practice/blob/main/assets/report-vul.png?raw=true)
+```
+scan-with-nmap-practice/
+├── README.md                     # Documentación del ejercicio (este archivo)
+├── README.es.md                  # Instrucciones originales del ejercicio (español)
+├── vulnerability-report.pdf      # Informe de vulnerabilidades entregado
+├── assets/                       # Material de apoyo
+└── learn.json                    # Metadatos del ejercicio
+```
 
-## Delivery
+---
 
-* In the root of the forked project, upload the report in `.pdf` format with the name `vulnerability-report.pdf`.
+## Herramientas utilizadas
+
+- **Nmap** — escaneo de red, detección de servicios y scripts NSE
+- **Kali Linux** — distribución de seguridad (máquina atacante)
+- **Debian** — sistema objetivo
+- **VirtualBox** — virtualización del entorno
+- **NVD / Exploit-DB / Vulners** — investigación de CVEs
+
+---
+
+## Referencias
+
+- [Nmap — Documentación oficial](https://nmap.org/docs.html)
+- [Nmap NSE Scripts](https://nmap.org/nsedoc/)
+- [NIST NVD](https://nvd.nist.gov/)
+- [Exploit Database](https://www.exploit-db.com/)
+
+---
+
+## Créditos
+
+Práctica basada en un ejercicio del **Bootcamp de Ciberseguridad de 4Geeks Academy**. El escaneo, el análisis de vulnerabilidades y la documentación de este repositorio son de elaboración propia.
+
+## Autor
+
+**Bryan Calderón Herrera** · Ciberseguridad | Redes y Telecomunicaciones
+[GitHub: cbry-96](https://github.com/cbry-96)
