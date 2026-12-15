@@ -12,7 +12,7 @@ Práctica de **reconocimiento de red** y **análisis de vulnerabilidades** utili
 
 ## Aviso ético
 
-> Este ejercicio se realizó en un entorno virtualizado aislado con máquinas de mi propiedad. No se escaneó ningún sistema de terceros ni red externa. Las técnicas documentadas tienen fines **exclusivamente educativos, defensivos y de portafolio profesional**.
+> Este ejercicio se realizó en un entorno virtualizado controlado con máquinas de mi propiedad. No se escaneó ningún sistema de terceros ni red externa. Las técnicas documentadas tienen fines **exclusivamente educativos, defensivos y de portafolio profesional**.
 
 ---
 
@@ -84,12 +84,9 @@ nmap -sV --script=vuln <debian_IP>
 ## Estructura del repositorio
 
 ```
-scan-with-nmap-practice/
+nmap-network-scanning-lab/
 ├── README.md                     # Documentación del ejercicio (este archivo)
-├── README.es.md                  # Instrucciones originales del ejercicio (español)
-├── vulnerability-report.pdf      # Informe de vulnerabilidades entregado
-├── assets/                       # Material de apoyo
-└── learn.json                    # Metadatos del ejercicio
+└── vulnerability-report.pdf      # Informe de vulnerabilidades entregado
 ```
 
 ---
